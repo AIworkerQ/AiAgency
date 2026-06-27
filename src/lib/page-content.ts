@@ -3,7 +3,9 @@ import {
   Brain,
   Building2,
   Factory,
+  FileText,
   GraduationCap,
+  Headphones,
   Heart,
   Landmark,
   Mail,
@@ -89,6 +91,7 @@ export const solutionsPage = {
     {
       id: "support",
       title: "Customer Support AI",
+      icon: Headphones,
       problem: "Customers ask the same questions every day.",
       solution:
         "An AI assistant answers instantly using your website, documents, FAQs, and knowledge base.",
@@ -97,6 +100,7 @@ export const solutionsPage = {
     {
       id: "sales",
       title: "Sales AI",
+      icon: TrendingUp,
       problem: "Sales teams spend hours researching leads and writing emails.",
       solution:
         "AI researches prospects, creates personalized emails, and automates follow-ups.",
@@ -105,6 +109,7 @@ export const solutionsPage = {
     {
       id: "knowledge",
       title: "Knowledge Assistant",
+      icon: Brain,
       problem: "Company knowledge is scattered across dozens of tools and folders.",
       solution:
         "AI unifies your documents, wikis, and SOPs into one intelligent searchable assistant.",
@@ -113,6 +118,7 @@ export const solutionsPage = {
     {
       id: "documents",
       title: "Document Intelligence",
+      icon: FileText,
       problem: "Employees waste time searching for information.",
       solution: "AI searches all your documents in seconds with accurate, cited answers.",
       benefits: ["Faster decisions", "Better productivity", "One searchable knowledge base"],
@@ -120,6 +126,7 @@ export const solutionsPage = {
     {
       id: "email",
       title: "Email Automation",
+      icon: Mail,
       problem: "Outreach emails are repetitive and time-consuming to personalize.",
       solution:
         "AI generates personalized emails, verifies quality, sends campaigns, and tracks replies.",
@@ -128,6 +135,7 @@ export const solutionsPage = {
     {
       id: "workflow",
       title: "Workflow Automation",
+      icon: Workflow,
       problem: "Teams lose hours on manual data entry and repetitive tasks.",
       solution:
         "AI connects your tools and automates workflows—from CRM updates to report generation.",
@@ -362,6 +370,12 @@ export const pricingPage = {
     },
   ],
   note: "All plans include a free consultation. Final pricing depends on scope, integrations, and data complexity.",
+  includes: [
+    "Free strategy consultation",
+    "Custom training on your data",
+    "Secure deployment & handoff",
+    "Documentation & team onboarding",
+  ],
 };
 
 export const aboutPage = {

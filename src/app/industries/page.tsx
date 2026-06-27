@@ -41,21 +41,21 @@ export default function IndustriesPage() {
               return (
                 <GlassCard key={industry.name} delay={index * 0.06}>
                   <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/20 to-blue-500/20">
-                    <Icon className="h-6 w-6 text-violet-300" />
+                    <Icon className="h-6 w-6 text-accent" />
                   </div>
-                  <h3 className="mb-2 text-lg font-semibold text-white">
+                  <h3 className="mb-2 text-lg font-semibold text-foreground">
                     {industry.name}
                   </h3>
-                  <p className="mb-4 text-sm leading-relaxed text-white/60">
+                  <p className="mb-4 text-sm leading-relaxed text-muted">
                     {industry.description}
                   </p>
                   <ul className="space-y-2">
                     {industry.useCases.map((useCase) => (
                       <li
                         key={useCase}
-                        className="flex items-center gap-2 text-sm text-white/70"
+                        className="flex items-center gap-2 text-sm text-muted-strong"
                       >
-                        <Check className="h-4 w-4 shrink-0 text-violet-400" />
+                        <Check className="h-4 w-4 shrink-0 text-primary" />
                         {useCase}
                       </li>
                     ))}

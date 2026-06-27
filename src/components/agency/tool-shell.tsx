@@ -27,7 +27,7 @@ export function ToolPageShell({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/tools"
-            className="mb-8 inline-flex items-center gap-2 text-sm text-white/50 transition-colors hover:text-white"
+            className="mb-8 inline-flex items-center gap-2 text-sm text-muted-subtle transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to AI Tools
@@ -48,12 +48,12 @@ interface StepProgressProps {
 export function StepProgress({ current, total, labels }: StepProgressProps) {
   return (
     <div className="mb-8">
-      <div className="mb-2 flex items-center justify-between text-xs text-white/50">
+      <div className="mb-2 flex items-center justify-between text-xs text-muted-subtle">
         <span>
           Step {current} of {total}
         </span>
         {labels && labels[current - 1] && (
-          <span className="text-violet-300">{labels[current - 1]}</span>
+          <span className="text-accent">{labels[current - 1]}</span>
         )}
       </div>
       <div className="flex gap-2">
@@ -64,7 +64,7 @@ export function StepProgress({ current, total, labels }: StepProgressProps) {
               "h-1.5 flex-1 rounded-full transition-colors duration-300",
               i < current
                 ? "bg-gradient-to-r from-violet-500 to-blue-500"
-                : "bg-white/10"
+                : "bg-card-hover"
             )}
           />
         ))}
@@ -97,8 +97,8 @@ export function RangeSlider({
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <label className="text-sm font-medium text-white/80">{label}</label>
-        <span className="rounded-lg bg-violet-500/10 px-3 py-1 text-sm font-semibold text-violet-300">
+        <label className="text-sm font-medium text-muted-strong">{label}</label>
+        <span className="rounded-lg bg-violet-500/10 px-3 py-1 text-sm font-semibold text-accent">
           {prefix}
           {value}
           {unit}
@@ -111,9 +111,9 @@ export function RangeSlider({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/10 accent-violet-500 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-violet-500 [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:shadow-violet-500/30"
+        className="h-2 w-full cursor-pointer appearance-none rounded-full bg-card-hover accent-violet-500 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-violet-500 [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:shadow-violet-500/30"
       />
-      <div className="mt-1 flex justify-between text-xs text-white/30">
+      <div className="mt-1 flex justify-between text-xs text-muted-subtle">
         <span>
           {prefix}
           {min}
@@ -143,11 +143,11 @@ export function ResultCard({ label, value, highlight }: ResultCardProps) {
         "rounded-xl border p-4 text-center",
         highlight
           ? "border-violet-500/40 bg-violet-500/10"
-          : "border-white/10 bg-white/[0.03]"
+          : "border-border bg-card"
       )}
     >
-      <p className="text-2xl font-bold text-white sm:text-3xl">{value}</p>
-      <p className="mt-1 text-xs text-white/50">{label}</p>
+      <p className="text-2xl font-bold text-foreground sm:text-3xl">{value}</p>
+      <p className="mt-1 text-xs text-muted-subtle">{label}</p>
     </div>
   );
 }

@@ -22,13 +22,13 @@ export default function NotFound() {
         <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-blue-600">
           <Bot className="h-8 w-8 text-white" />
         </div>
-        <p className="text-sm font-medium uppercase tracking-wider text-violet-400">
+        <p className="text-sm font-medium uppercase tracking-wider text-primary">
           404 — Page Not Found
         </p>
-        <h1 className="mt-4 text-4xl font-bold text-white sm:text-5xl">
+        <h1 className="mt-4 text-4xl font-bold text-foreground sm:text-5xl">
           This page doesn&apos;t exist
         </h1>
-        <p className="mt-4 max-w-md text-white/60">
+        <p className="mt-4 max-w-md text-muted">
           The page you&apos;re looking for may have been moved or removed.
           Let&apos;s get you back on track.
         </p>
@@ -47,7 +47,7 @@ export default function NotFound() {
         </div>
         <Link
           href="/"
-          className="mt-6 inline-flex items-center gap-1 text-sm text-white/40 transition-colors hover:text-white/60"
+          className="mt-6 inline-flex items-center gap-1 text-sm text-muted-subtle transition-colors hover:text-muted"
         >
           <ArrowLeft className="h-4 w-4" />
           Go back

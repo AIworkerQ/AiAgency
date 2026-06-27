@@ -131,7 +131,7 @@ export function MultiStepLeadForm() {
                       "flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors",
                       isActive && "bg-violet-600 text-white",
                       isComplete && "bg-emerald-600/80 text-white",
-                      !isActive && !isComplete && "bg-white/10 text-white/40"
+                      !isActive && !isComplete && "bg-card-hover text-muted-subtle"
                     )}
                   >
                     {isComplete ? "✓" : s.id}
@@ -139,7 +139,7 @@ export function MultiStepLeadForm() {
                   <span
                     className={cn(
                       "hidden text-center text-xs sm:block",
-                      isActive ? "font-medium text-white" : "text-white/40"
+                      isActive ? "font-medium text-foreground" : "text-muted-subtle"
                     )}
                   >
                     {s.title}
@@ -149,7 +149,7 @@ export function MultiStepLeadForm() {
                   <div
                     className={cn(
                       "mb-5 hidden h-px flex-1 sm:block",
-                      isComplete ? "bg-emerald-600/50" : "bg-white/10"
+                      isComplete ? "bg-emerald-600/50" : "bg-card-hover"
                     )}
                   />
                 )}
@@ -177,8 +177,8 @@ export function MultiStepLeadForm() {
           {step === 1 && (
             <>
               <div>
-                <h2 className="text-xl font-semibold text-white">Contact Details</h2>
-                <p className="mt-1 text-sm text-white/50">
+                <h2 className="text-xl font-semibold text-foreground">Contact Details</h2>
+                <p className="mt-1 text-sm text-muted-subtle">
                   Tell us who you are so we can follow up quickly.
                 </p>
               </div>
@@ -232,8 +232,8 @@ export function MultiStepLeadForm() {
           {step === 2 && (
             <>
               <div>
-                <h2 className="text-xl font-semibold text-white">Project Requirements</h2>
-                <p className="mt-1 text-sm text-white/50">
+                <h2 className="text-xl font-semibold text-foreground">Project Requirements</h2>
+                <p className="mt-1 text-sm text-muted-subtle">
                   Help us understand what you want to build.
                 </p>
               </div>
@@ -280,8 +280,8 @@ export function MultiStepLeadForm() {
           {step === 3 && (
             <>
               <div>
-                <h2 className="text-xl font-semibold text-white">Budget & Timeline</h2>
-                <p className="mt-1 text-sm text-white/50">
+                <h2 className="text-xl font-semibold text-foreground">Budget & Timeline</h2>
+                <p className="mt-1 text-sm text-muted-subtle">
                   This helps us recommend the right scope and approach.
                 </p>
               </div>
@@ -299,8 +299,8 @@ export function MultiStepLeadForm() {
           {step === 4 && (
             <>
               <div>
-                <h2 className="text-xl font-semibold text-white">Finalize Your Request</h2>
-                <p className="mt-1 text-sm text-white/50">
+                <h2 className="text-xl font-semibold text-foreground">Finalize Your Request</h2>
+                <p className="mt-1 text-sm text-muted-subtle">
                   Upload supporting files and optionally book a call.
                 </p>
               </div>
@@ -319,7 +319,7 @@ export function MultiStepLeadForm() {
         </motion.div>
       </AnimatePresence>
 
-      <div className="flex flex-col-reverse gap-3 border-t border-white/10 pt-6 sm:flex-row sm:justify-between">
+      <div className="flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:justify-between">
         {step > 1 ? (
           <Button type="button" variant="outline" onClick={goBack} disabled={isSubmitting}>
             <ArrowLeft className="h-4 w-4" />

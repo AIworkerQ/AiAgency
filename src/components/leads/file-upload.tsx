@@ -56,10 +56,10 @@ export function FileUpload({ files, onChange }: FileUploadProps) {
 
   return (
     <div>
-      <p className="mb-2 text-sm font-medium text-white/80">
-        Upload Files <span className="text-white/40">(Optional)</span>
+      <p className="mb-2 text-sm font-medium text-muted-strong">
+        Upload Files <span className="text-muted-subtle">(Optional)</span>
       </p>
-      <p className="mb-4 text-xs text-white/40">
+      <p className="mb-4 text-xs text-muted-subtle">
         PDF, Word, Excel, images, or text — up to {MAX_FILES} files, {MAX_SIZE_MB}MB each
       </p>
 
@@ -73,12 +73,12 @@ export function FileUpload({ files, onChange }: FileUploadProps) {
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => e.key === "Enter" && inputRef.current?.click()}
         className={cn(
-          "flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-white/5 px-6 py-10 transition-colors hover:border-violet-500/40 hover:bg-violet-500/5"
+          "flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-border-strong bg-card px-6 py-10 transition-colors hover:border-violet-500/40 hover:bg-violet-500/5"
         )}
       >
-        <Upload className="mb-3 h-8 w-8 text-violet-400" />
-        <p className="text-sm font-medium text-white">Drop files here or click to browse</p>
-        <p className="mt-1 text-xs text-white/40">RFPs, briefs, sample documents</p>
+        <Upload className="mb-3 h-8 w-8 text-primary" />
+        <p className="text-sm font-medium text-foreground">Drop files here or click to browse</p>
+        <p className="mt-1 text-xs text-muted-subtle">RFPs, briefs, sample documents</p>
         <Button
           type="button"
           variant="outline"
@@ -110,19 +110,19 @@ export function FileUpload({ files, onChange }: FileUploadProps) {
           {files.map((file, index) => (
             <li
               key={`${file.name}-${index}`}
-              className="flex items-center justify-between rounded-lg border border-white/10 bg-white/5 px-4 py-3"
+              className="flex items-center justify-between rounded-lg border border-border bg-card px-4 py-3"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <FileText className="h-4 w-4 shrink-0 text-violet-400" />
+                <FileText className="h-4 w-4 shrink-0 text-primary" />
                 <div className="min-w-0">
-                  <p className="truncate text-sm text-white">{file.name}</p>
-                  <p className="text-xs text-white/40">{formatSize(file.size)}</p>
+                  <p className="truncate text-sm text-foreground">{file.name}</p>
+                  <p className="text-xs text-muted-subtle">{formatSize(file.size)}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => removeFile(index)}
-                className="ml-2 rounded-full p-1 text-white/40 transition-colors hover:bg-white/10 hover:text-white"
+                className="ml-2 rounded-full p-1 text-muted-subtle transition-colors hover:bg-card-hover hover:text-foreground"
                 aria-label={`Remove ${file.name}`}
               >
                 <X className="h-4 w-4" />

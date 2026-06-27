@@ -54,7 +54,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       <article className="pb-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex items-center gap-4 text-sm text-white/40">
+          <div className="mb-8 flex items-center gap-4 text-sm text-muted-subtle">
             <span>{post.date}</span>
             <span className="flex items-center gap-1">
               <Clock className="h-4 w-4" />
@@ -62,7 +62,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </span>
           </div>
 
-          <div className="space-y-6 text-lg leading-relaxed text-white/70">
+          <div className="space-y-6 text-lg leading-relaxed text-muted-strong">
             {post.content.map((paragraph) => (
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
             ))}
@@ -70,7 +70,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
           <Link
             href="/blog"
-            className="mt-12 inline-flex items-center gap-2 text-sm font-medium text-violet-400 transition-colors hover:text-violet-300"
+            className="mt-12 inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-accent"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to all articles

@@ -13,9 +13,9 @@ export function Hero() {
     <section className="relative min-h-[100svh] overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20">
       <div className="pointer-events-none absolute inset-0 bg-grid" />
       <div className="pointer-events-none absolute inset-0">
-        <div className="animate-pulse-glow absolute top-0 left-1/2 h-[700px] w-[700px] -translate-x-1/2 rounded-full bg-violet-600/25 blur-[130px]" />
-        <div className="absolute top-1/4 right-[-10%] h-[450px] w-[450px] rounded-full bg-blue-600/15 blur-[110px]" />
-        <div className="absolute bottom-0 left-[-5%] h-[350px] w-[350px] rounded-full bg-cyan-600/10 blur-[90px]" />
+        <div className="animate-pulse-glow absolute top-0 left-1/2 h-[700px] w-[700px] -translate-x-1/2 rounded-full bg-glow-violet blur-[130px]" />
+        <div className="absolute top-1/4 right-[-10%] h-[450px] w-[450px] rounded-full bg-glow-blue blur-[110px]" />
+        <div className="absolute bottom-0 left-[-5%] h-[350px] w-[350px] rounded-full bg-glow-cyan blur-[90px]" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -39,7 +39,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]"
+              className="text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem]"
             >
               Build{" "}
               <span className="text-gradient">AI Employees</span>
@@ -51,7 +51,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="mt-6 max-w-xl text-lg leading-relaxed text-white/55 sm:text-xl"
+              className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
             >
               {siteConfig.description}—so your team can focus on what matters.
             </motion.p>
@@ -85,10 +85,10 @@ export function Hero() {
               {heroStats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-3 backdrop-blur-sm sm:px-4"
+                  className="rounded-xl border border-border bg-card px-3 py-3 backdrop-blur-sm sm:px-4"
                 >
-                  <p className="text-xl font-bold text-white sm:text-2xl">{stat.value}</p>
-                  <p className="mt-0.5 text-[11px] leading-tight text-white/45 sm:text-xs">
+                  <p className="text-xl font-bold text-foreground sm:text-2xl">{stat.value}</p>
+                  <p className="mt-0.5 text-[11px] leading-tight text-muted-subtle sm:text-xs">
                     {stat.label}
                   </p>
                 </div>
@@ -99,7 +99,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.55 }}
-              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/40"
+              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-subtle"
             >
               {["Free 30-min consultation", "No commitment", "Launch in weeks"].map(
                 (item) => (
@@ -128,7 +128,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1, duration: 0.6 }}
-        className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-white/30 transition-colors hover:text-white/50"
+        className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-muted-subtle transition-colors hover:text-muted-subtle"
         aria-label="Scroll to solutions"
       >
         <span className="text-[10px] font-medium tracking-widest uppercase">Explore</span>

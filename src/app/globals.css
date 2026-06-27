@@ -6,23 +6,57 @@
   --foreground: #fafafa;
   --card: rgba(255, 255, 255, 0.03);
   --card-foreground: #fafafa;
+  --card-hover: rgba(255, 255, 255, 0.06);
   --primary: #8b5cf6;
   --primary-foreground: #ffffff;
+  --accent: #c4b5fd;
   --muted: rgba(255, 255, 255, 0.6);
+  --muted-subtle: rgba(255, 255, 255, 0.4);
+  --muted-strong: rgba(255, 255, 255, 0.8);
   --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --surface: rgba(0, 0, 0, 0.4);
+  --surface-elevated: rgba(0, 0, 0, 0.7);
+  --surface-overlay: rgba(0, 0, 0, 0.9);
+  --input: rgba(255, 255, 255, 0.05);
+  --placeholder: rgba(255, 255, 255, 0.3);
   --ring: rgba(139, 92, 246, 0.5);
+  --glow-violet: rgba(139, 92, 246, 0.25);
+  --glow-blue: rgba(37, 99, 235, 0.15);
+  --glow-cyan: rgba(6, 182, 212, 0.1);
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --selection-bg: rgba(139, 92, 246, 0.3);
+  --selection-fg: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.2);
 }
 
 .light {
   --background: #f8f8fc;
   --foreground: #0a0a0a;
-  --card: rgba(255, 255, 255, 0.8);
+  --card: rgba(255, 255, 255, 0.85);
   --card-foreground: #0a0a0a;
+  --card-hover: rgba(255, 255, 255, 0.95);
   --primary: #7c3aed;
   --primary-foreground: #ffffff;
+  --accent: #6d28d9;
   --muted: rgba(0, 0, 0, 0.55);
+  --muted-subtle: rgba(0, 0, 0, 0.4);
+  --muted-strong: rgba(0, 0, 0, 0.75);
   --border: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --surface: rgba(255, 255, 255, 0.75);
+  --surface-elevated: rgba(255, 255, 255, 0.92);
+  --surface-overlay: rgba(255, 255, 255, 0.98);
+  --input: rgba(255, 255, 255, 0.95);
+  --placeholder: rgba(0, 0, 0, 0.35);
   --ring: rgba(124, 58, 237, 0.4);
+  --glow-violet: rgba(124, 58, 237, 0.14);
+  --glow-blue: rgba(37, 99, 235, 0.1);
+  --glow-cyan: rgba(6, 182, 212, 0.08);
+  --grid-line: rgba(0, 0, 0, 0.05);
+  --selection-bg: rgba(124, 58, 237, 0.2);
+  --selection-fg: #0a0a0a;
+  --shadow: rgba(0, 0, 0, 0.08);
 }
 
 @theme inline {
@@ -30,11 +64,25 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-card-hover: var(--card-hover);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
   --color-muted: var(--muted);
+  --color-muted-subtle: var(--muted-subtle);
+  --color-muted-strong: var(--muted-strong);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-input: var(--input);
+  --color-placeholder: var(--placeholder);
   --color-ring: var(--ring);
+  --color-glow-violet: var(--glow-violet);
+  --color-glow-blue: var(--glow-blue);
+  --color-glow-cyan: var(--glow-cyan);
+  --color-shadow: var(--shadow);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -66,10 +114,14 @@ body {
   animation: marquee 30s linear infinite;
 }
 
+.animate-marquee-reverse {
+  animation: marquee 36s linear infinite reverse;
+}
+
 .bg-grid {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 70%);
 }
@@ -126,8 +178,8 @@ body {
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.3);
-  color: white;
+  background: var(--selection-bg);
+  color: var(--selection-fg);
 }
 
 /* Accessibility: visible focus rings for keyboard navigation */

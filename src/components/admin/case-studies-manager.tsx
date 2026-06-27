@@ -227,7 +227,7 @@ export function CaseStudiesManager({ adminName }: { adminName?: string }) {
                     onClick={() =>
                       startEdit(item as unknown as CaseStudy & { _id: string })
                     }
-                    className="text-violet-400 hover:text-violet-300"
+                    className="text-primary hover:text-accent"
                   >
                     <Pencil className="size-4" />
                   </button>

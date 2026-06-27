@@ -89,7 +89,7 @@ export function FilesManager({ adminName }: { adminName?: string }) {
                     href={item.path as string}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-violet-400 hover:text-violet-300"
+                    className="text-primary hover:text-accent"
                   >
                     <Download className="size-4" />
                   </a>

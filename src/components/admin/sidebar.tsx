@@ -40,7 +40,7 @@ export function AdminSidebar({ open, onClose }: AdminSidebarProps) {
     <>
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-surface-elevated backdrop-blur-sm lg:hidden"
           onClick={onClose}
         />
       )}
@@ -81,7 +81,7 @@ export function AdminSidebar({ open, onClose }: AdminSidebarProps) {
                 className={cn(
                   "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
                   isActive
-                    ? "bg-violet-500/15 text-violet-400"
+                    ? "bg-violet-500/15 text-primary"
                     : "text-muted hover:bg-foreground/5 hover:text-foreground"
                 )}
               >

@@ -239,7 +239,7 @@ export function TestimonialsManager({ adminName }: { adminName?: string }) {
                     onClick={() =>
                       startEdit(item as unknown as Testimonial & { _id: string })
                     }
-                    className="text-violet-400 hover:text-violet-300"
+                    className="text-primary hover:text-accent"
                   >
                     <Pencil className="size-4" />
                   </button>

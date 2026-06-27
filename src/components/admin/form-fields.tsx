@@ -14,7 +14,7 @@ export function AdminInput({ label, className, ...props }: AdminInputProps) {
     <div>
       <label className="mb-1.5 block text-sm font-medium text-foreground/80">
         {label}
-        {props.required && <span className="text-violet-400"> *</span>}
+        {props.required && <span className="text-primary"> *</span>}
       </label>
       <input className={cn(adminInputStyles, className)} {...props} />
     </div>
@@ -31,7 +31,7 @@ export function AdminTextarea({ label, className, ...props }: AdminTextareaProps
     <div>
       <label className="mb-1.5 block text-sm font-medium text-foreground/80">
         {label}
-        {props.required && <span className="text-violet-400"> *</span>}
+        {props.required && <span className="text-primary"> *</span>}
       </label>
       <textarea
         className={cn(adminInputStyles, "min-h-[100px] resize-y", className)}

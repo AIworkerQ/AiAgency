@@ -18,8 +18,8 @@ export function AnimatedDashboard() {
   return (
     <div className="relative">
       <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-violet-600/30 via-blue-600/20 to-cyan-600/30 blur-xl animate-pulse-glow" />
-      <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-black/50 shadow-2xl shadow-black/40 backdrop-blur-2xl">
-        <div className="border-b border-white/8 bg-white/[0.02] px-5 py-4 sm:px-6">
+      <div className="relative overflow-hidden rounded-2xl border border-border-strong bg-surface-elevated shadow-2xl shadow-shadow/40 backdrop-blur-2xl">
+        <div className="border-b border-border bg-card px-5 py-4 sm:px-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
@@ -27,8 +27,8 @@ export function AnimatedDashboard() {
               <div className="h-2.5 w-2.5 rounded-full bg-green-500/70" />
             </div>
             <div className="flex items-center gap-2">
-              <Bot className="h-3.5 w-3.5 text-violet-400" />
-              <span className="text-xs font-medium text-white/45">AI Employee Live</span>
+              <Bot className="h-3.5 w-3.5 text-primary" />
+              <span className="text-xs font-medium text-muted-subtle">AI Employee Live</span>
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -62,10 +62,10 @@ export function AnimatedDashboard() {
                   <div
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-300 sm:h-10 sm:w-10 ${
                       isActive
-                        ? "bg-violet-500/25 text-violet-300"
+                        ? "bg-violet-500/25 text-accent"
                         : isComplete
                           ? "bg-emerald-500/15 text-emerald-400"
-                          : "bg-white/5 text-white/35"
+                          : "bg-card text-muted-subtle"
                     }`}
                   >
                     {isComplete ? (
@@ -77,7 +77,7 @@ export function AnimatedDashboard() {
                   <div className="min-w-0 flex-1">
                     <p
                       className={`truncate text-sm font-medium transition-colors duration-300 ${
-                        isActive ? "text-white" : "text-white/55"
+                        isActive ? "text-foreground" : "text-muted"
                       }`}
                     >
                       {step.label}
@@ -104,7 +104,7 @@ export function AnimatedDashboard() {
                 </motion.div>
                 {index < heroFlowSteps.length - 1 && (
                   <div className="flex justify-center py-0.5">
-                    <ArrowDown className="h-3.5 w-3.5 text-white/15" />
+                    <ArrowDown className="h-3.5 w-3.5 text-foreground/15" />
                   </div>
                 )}
               </div>

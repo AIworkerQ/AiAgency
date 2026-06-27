@@ -17,7 +17,7 @@ export function PageSkeleton() {
           {Array.from({ length: 6 }).map((_, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+              className="rounded-2xl border border-border bg-card p-6"
             >
               <Skeleton className="mb-4 h-12 w-12 rounded-xl" />
               <Skeleton className="mb-2 h-6 w-3/4" />

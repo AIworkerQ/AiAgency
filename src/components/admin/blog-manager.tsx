@@ -213,7 +213,7 @@ export function BlogManager({ adminName }: { adminName?: string }) {
                 <div className="flex gap-2">
                   <button
                     onClick={() => startEdit(item as unknown as BlogPost & { _id: string })}
-                    className="text-violet-400 hover:text-violet-300"
+                    className="text-primary hover:text-accent"
                   >
                     <Pencil className="size-4" />
                   </button>

@@ -85,18 +85,18 @@ export function AIChatDemo() {
   return (
     <div className="mx-auto max-w-2xl">
       <GlassCard hover={false} className="overflow-hidden p-0">
-        <div className="flex items-center gap-3 border-b border-white/10 px-6 py-4">
+        <div className="flex items-center gap-3 border-b border-border px-6 py-4">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-blue-600">
             <Bot className="h-5 w-5 text-white" />
           </div>
           <div className="flex-1">
-            <p className="font-semibold text-white">AI Support Agent</p>
+            <p className="font-semibold text-foreground">AI Support Agent</p>
             <div className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-green-400" />
-              <span className="text-xs text-white/50">Online · Demo Mode</span>
+              <span className="text-xs text-muted-subtle">Online · Demo Mode</span>
             </div>
           </div>
-          <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs text-violet-300">
+          <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs text-accent">
             UI Demo
           </span>
         </div>
@@ -119,11 +119,11 @@ export function AIChatDemo() {
                       "max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed",
                       msg.role === "user"
                         ? "bg-gradient-to-r from-violet-600 to-blue-600 text-white"
-                        : "border border-white/10 bg-white/[0.05] text-white/80"
+                        : "border border-border bg-card text-muted-strong"
                     )}
                   >
                     {msg.role === "assistant" && (
-                      <Sparkles className="mb-1 h-3 w-3 text-violet-400" />
+                      <Sparkles className="mb-1 h-3 w-3 text-primary" />
                     )}
                     {msg.content}
                   </div>
@@ -137,7 +137,7 @@ export function AIChatDemo() {
                 animate={{ opacity: 1 }}
                 className="flex justify-start"
               >
-                <div className="flex items-center gap-1 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3">
+                <div className="flex items-center gap-1 rounded-2xl border border-border bg-card px-4 py-3">
                   {[0, 1, 2].map((i) => (
                     <motion.span
                       key={i}
@@ -152,7 +152,7 @@ export function AIChatDemo() {
             <div ref={messagesEndRef} />
           </div>
 
-          <div className="border-t border-white/10 p-4">
+          <div className="border-t border-border p-4">
             <div className="mb-3 flex flex-wrap gap-2">
               {chatDemoSuggestions.map((suggestion) => (
                 <button
@@ -160,7 +160,7 @@ export function AIChatDemo() {
                   type="button"
                   onClick={() => sendMessage(suggestion)}
                   disabled={isTyping}
-                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/60 transition-colors hover:border-violet-500/30 hover:bg-violet-500/10 hover:text-white disabled:opacity-50"
+                  className="rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted transition-colors hover:border-violet-500/30 hover:bg-violet-500/10 hover:text-foreground disabled:opacity-50"
                 >
                   {suggestion}
                 </button>
@@ -173,7 +173,7 @@ export function AIChatDemo() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Type a message..."
                 disabled={isTyping}
-                className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/20 disabled:opacity-50"
+                className="flex-1 rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-subtle focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/20 disabled:opacity-50"
               />
               <Button
                 type="submit"

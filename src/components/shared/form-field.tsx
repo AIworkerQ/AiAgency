@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 const inputStyles =
-  "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white backdrop-blur-sm placeholder:text-white/30 transition-colors focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/20";
+  "w-full rounded-xl border border-border bg-input px-4 py-3 text-foreground backdrop-blur-sm placeholder:text-placeholder transition-colors focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-ring";
 
 interface FormFieldProps {
   label: string;
@@ -34,10 +34,10 @@ export function FormField({
     <div>
       <label
         htmlFor={name}
-        className="mb-2 block text-sm font-medium text-white/80"
+        className="mb-2 block text-sm font-medium text-muted-strong"
       >
         {label}
-        {required && <span className="text-violet-400"> *</span>}
+        {required && <span className="text-primary"> *</span>}
       </label>
       {as === "textarea" ? (
         <textarea
@@ -63,7 +63,7 @@ export function FormField({
             {placeholder ?? "Select an option"}
           </option>
           {options?.map((option) => (
-            <option key={option} value={option} className="bg-zinc-900">
+            <option key={option} value={option} className="bg-background text-foreground">
               {option}
             </option>
           ))}

@@ -37,7 +37,7 @@ export function StatsCard({
           )}
         </div>
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/15">
-          <Icon className="size-5 text-violet-400" />
+          <Icon className="size-5 text-primary" />
         </div>
       </div>
     </div>

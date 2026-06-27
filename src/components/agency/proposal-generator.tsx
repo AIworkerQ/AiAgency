@@ -56,11 +56,11 @@ export function ProposalGenerator() {
       <GlassCard hover={false}>
         <div className="mb-6 flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/20">
-            <FileText className="h-5 w-5 text-violet-300" />
+            <FileText className="h-5 w-5 text-accent" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-white">Project Details</h3>
-            <p className="text-sm text-white/50">
+            <h3 className="text-lg font-semibold text-foreground">Project Details</h3>
+            <p className="text-sm text-muted-subtle">
               Fill in your info to generate a tailored proposal.
             </p>
           </div>
@@ -137,7 +137,7 @@ export function ProposalGenerator() {
 
       <GlassCard hover={false}>
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-white">Proposal Preview</h3>
+          <h3 className="text-lg font-semibold text-foreground">Proposal Preview</h3>
           {proposal && (
             <div className="flex gap-2">
               <Button variant="outline" size="sm" onClick={copyToClipboard}>
@@ -162,9 +162,9 @@ export function ProposalGenerator() {
               key="proposal"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="max-h-[600px] overflow-y-auto rounded-xl border border-white/10 bg-black/30 p-6"
+              className="max-h-[600px] overflow-y-auto rounded-xl border border-border bg-surface p-6"
             >
-              <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-white/70">
+              <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-muted-strong">
                 {proposal}
               </pre>
             </motion.div>
@@ -173,11 +173,11 @@ export function ProposalGenerator() {
               key="empty"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="flex h-[400px] items-center justify-center rounded-xl border border-dashed border-white/10"
+              className="flex h-[400px] items-center justify-center rounded-xl border border-dashed border-border"
             >
               <div className="text-center">
-                <FileText className="mx-auto mb-3 h-10 w-10 text-white/20" />
-                <p className="text-sm text-white/40">
+                <FileText className="mx-auto mb-3 h-10 w-10 text-foreground/20" />
+                <p className="text-sm text-muted-subtle">
                   Fill in the form and click Generate to preview your proposal.
                 </p>
               </div>

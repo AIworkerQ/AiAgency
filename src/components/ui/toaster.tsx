@@ -10,13 +10,13 @@ export function Toaster() {
       toastOptions={{
         classNames: {
           toast:
-            "group rounded-xl border border-white/10 bg-zinc-900/95 text-white shadow-xl backdrop-blur-xl",
-          title: "text-white font-medium",
-          description: "text-white/60",
+            "group rounded-xl border border-border bg-surface-elevated text-foreground shadow-xl backdrop-blur-xl",
+          title: "text-foreground font-medium",
+          description: "text-muted",
           success: "border-emerald-500/30",
           error: "border-red-500/30",
           actionButton: "bg-violet-600 text-white",
-          cancelButton: "bg-white/10 text-white",
+          cancelButton: "bg-card-hover text-foreground",
         },
       }}
       closeButton

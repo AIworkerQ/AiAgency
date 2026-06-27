@@ -45,18 +45,18 @@ export default async function CaseStudiesPage() {
               <GlassCard key={study.company} delay={index * 0.08}>
                 <div className="mb-6 flex items-start justify-between gap-4">
                   <div>
-                    <span className="mb-2 inline-block rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-300">
+                    <span className="mb-2 inline-block rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-accent">
                       {study.industry}
                     </span>
-                    <h3 className="text-xl font-bold text-white">
+                    <h3 className="text-xl font-bold text-foreground">
                       {study.company}
                     </h3>
                   </div>
                   <div className="text-right">
-                    <p className="text-3xl font-bold text-violet-400">
+                    <p className="text-3xl font-bold text-primary">
                       {study.metric}
                     </p>
-                    <p className="text-xs text-white/50">{study.metricLabel}</p>
+                    <p className="text-xs text-muted-subtle">{study.metricLabel}</p>
                   </div>
                 </div>
 
@@ -65,13 +65,13 @@ export default async function CaseStudiesPage() {
                     <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-red-400">
                       Challenge
                     </p>
-                    <p className="text-sm text-white/70">{study.challenge}</p>
+                    <p className="text-sm text-muted-strong">{study.challenge}</p>
                   </div>
                   <div>
-                    <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-violet-400">
+                    <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-primary">
                       Solution
                     </p>
-                    <p className="text-sm text-white/70">{study.solution}</p>
+                    <p className="text-sm text-muted-strong">{study.solution}</p>
                   </div>
                   <div>
                     <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-green-400">
@@ -81,7 +81,7 @@ export default async function CaseStudiesPage() {
                       {study.results.map((result) => (
                         <li
                           key={result}
-                          className="flex items-center gap-2 text-sm text-white/70"
+                          className="flex items-center gap-2 text-sm text-muted-strong"
                         >
                           <Check className="h-4 w-4 shrink-0 text-green-400" />
                           {result}
@@ -91,7 +91,7 @@ export default async function CaseStudiesPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-center gap-1 text-sm font-medium text-violet-400">
+                <div className="mt-6 flex items-center gap-1 text-sm font-medium text-primary">
                   Read full story
                   <ArrowRight className="h-4 w-4" />
                 </div>

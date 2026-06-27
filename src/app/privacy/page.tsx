@@ -26,10 +26,10 @@ export default function PrivacyPage() {
           <div className="space-y-10">
             {privacyPage.sections.map((section) => (
               <div key={section.title}>
-                <h2 className="mb-3 text-xl font-semibold text-white">
+                <h2 className="mb-3 text-xl font-semibold text-foreground">
                   {section.title}
                 </h2>
-                <p className="leading-relaxed text-white/60">{section.content}</p>
+                <p className="leading-relaxed text-muted">{section.content}</p>
               </div>
             ))}
           </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import { SectionHeader } from "@/components/shared/section-header";
 import { GlassCard } from "@/components/shared/glass-card";
 import { aiEmployees } from "@/lib/constants";
@@ -16,10 +16,30 @@ export function AIEmployees() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          badge="Our Solutions"
-          title="AI Employees We Build"
-          description="Custom AI agents designed to handle real business tasks—trained on your data and integrated with your tools."
+          badge="What We Build"
+          title={
+            <>
+              Deploy <span className="text-gradient">AI Employees</span>
+              <br className="hidden sm:block" />
+              {" "}That Work for You
+            </>
+          }
+          description="Support, sales, knowledge, and more—each agent learns your business, plugs into the tools you already use, and handles real work around the clock."
+          className="max-w-4xl"
         />
+
+        <div className="mb-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-subtle">
+          {[
+            "Trained on your data",
+            "Integrated with your stack",
+            "Live in weeks, not months",
+          ].map((item) => (
+            <span key={item} className="flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500/80" />
+              {item}
+            </span>
+          ))}
+        </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {featured && (
@@ -36,19 +56,19 @@ export function AIEmployees() {
                       featured.gradient
                     )}
                   >
-                    <featured.icon className="h-7 w-7 text-white" />
+                    <featured.icon className="h-7 w-7 text-foreground" />
                   </div>
-                  <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-300">
+                  <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-accent">
                     Most Popular
                   </span>
                 </div>
-                <h3 className="mb-3 text-2xl font-bold text-white">{featured.title}</h3>
-                <p className="mb-6 max-w-lg flex-1 text-base leading-relaxed text-white/55">
+                <h3 className="mb-3 text-2xl font-bold text-foreground">{featured.title}</h3>
+                <p className="mb-6 max-w-lg flex-1 text-base leading-relaxed text-muted">
                   {featured.description}
                 </p>
                 <Link
                   href="/solutions#support"
-                  className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-violet-500/30 hover:bg-violet-500/10"
+                  className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-violet-500/30 hover:bg-violet-500/10"
                 >
                   Explore solution
                   <ArrowRight className="h-4 w-4" />
@@ -67,15 +87,15 @@ export function AIEmployees() {
                     employee.gradient
                   )}
                 >
-                  <Icon className="h-5 w-5 text-white" />
+                  <Icon className="h-5 w-5 text-foreground" />
                 </div>
-                <h3 className="mb-2 text-base font-semibold text-white">{employee.title}</h3>
-                <p className="mb-4 text-sm leading-relaxed text-white/55 line-clamp-3">
+                <h3 className="mb-2 text-base font-semibold text-foreground">{employee.title}</h3>
+                <p className="mb-4 text-sm leading-relaxed text-muted line-clamp-3">
                   {employee.description}
                 </p>
                 <Link
                   href="/solutions"
-                  className="inline-flex items-center gap-1 text-sm font-medium text-violet-400 transition-colors hover:text-violet-300"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-primary transition-colors hover:text-accent"
                 >
                   Learn more
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -88,9 +108,9 @@ export function AIEmployees() {
         <div className="mt-10 flex justify-center">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 text-sm font-medium text-white/50 transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 text-sm font-medium text-muted-subtle transition-colors hover:text-foreground"
           >
-            <Sparkles className="h-4 w-4 text-violet-400" />
+            <Sparkles className="h-4 w-4 text-primary" />
             Not sure which fits? Get a free recommendation
             <ArrowRight className="h-4 w-4" />
           </Link>

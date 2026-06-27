@@ -18,7 +18,7 @@ export function Spinner({ className, label = "Loading", size = "md" }: SpinnerPr
   return (
     <div role="status" className={cn("inline-flex items-center justify-center", className)}>
       <Loader2
-        className={cn("animate-spin text-violet-400", sizeMap[size])}
+        className={cn("animate-spin text-primary", sizeMap[size])}
         aria-hidden="true"
       />
       <span className="sr-only">{label}</span>

@@ -24,7 +24,7 @@ export function HowItWorks() {
           {howItWorksSteps.map((step, index) => (
             <div
               key={step.step}
-              className="group relative rounded-2xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-xl transition-all duration-300 hover:border-violet-500/25 hover:bg-white/[0.04]"
+              className="group relative rounded-2xl border border-border bg-card p-6 backdrop-blur-xl transition-all duration-300 hover:border-violet-500/25 hover:bg-card"
             >
               <div className="mb-5 flex items-center justify-between">
                 <span
@@ -32,17 +32,17 @@ export function HowItWorks() {
                     "flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold",
                     index === 0
                       ? "bg-gradient-to-br from-violet-600 to-blue-600 text-white shadow-lg shadow-violet-600/20"
-                      : "border border-white/10 bg-white/5 text-white/50"
+                      : "border border-border bg-card text-muted-subtle"
                   )}
                 >
                   {step.step}
                 </span>
                 {index < howItWorksSteps.length - 1 && (
-                  <ArrowRight className="hidden h-4 w-4 text-white/20 lg:block" />
+                  <ArrowRight className="hidden h-4 w-4 text-foreground/20 lg:block" />
                 )}
               </div>
-              <h3 className="mb-2 text-lg font-semibold text-white">{step.title}</h3>
-              <p className="text-sm leading-relaxed text-white/55">{step.description}</p>
+              <h3 className="mb-2 text-lg font-semibold text-foreground">{step.title}</h3>
+              <p className="text-sm leading-relaxed text-muted">{step.description}</p>
             </div>
           ))}
         </div>
@@ -50,7 +50,7 @@ export function HowItWorks() {
         <p className="mt-10 text-center">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 text-sm font-medium text-violet-400 transition-colors hover:text-violet-300"
+            className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-accent"
           >
             Start with step 1 — book your free consultation
             <ArrowRight className="h-4 w-4" />

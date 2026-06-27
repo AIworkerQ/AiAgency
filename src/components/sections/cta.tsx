@@ -31,7 +31,7 @@ export function CTA({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-600/20 via-blue-600/10 to-cyan-600/20 p-8 backdrop-blur-xl sm:p-12 lg:p-16"
+          className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-violet-600/20 via-blue-600/10 to-cyan-600/20 p-8 backdrop-blur-xl sm:p-12 lg:p-16"
         >
           <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-violet-600/30 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-blue-600/20 blur-3xl" />

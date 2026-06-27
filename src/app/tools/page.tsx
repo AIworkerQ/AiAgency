@@ -40,19 +40,19 @@ export default function ToolsPage() {
                   <GlassCard delay={index * 0.05} className="h-full">
                     <div className="mb-4 flex items-center justify-between">
                       <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/20 to-blue-500/20">
-                        <Icon className="h-5 w-5 text-violet-300" />
+                        <Icon className="h-5 w-5 text-accent" />
                       </div>
-                      <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white/50">
+                      <span className="rounded-full border border-border bg-card px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-subtle">
                         {tool.badge}
                       </span>
                     </div>
-                    <h3 className="mb-2 text-lg font-semibold text-white">
+                    <h3 className="mb-2 text-lg font-semibold text-foreground">
                       {tool.title}
                     </h3>
-                    <p className="mb-4 text-sm leading-relaxed text-white/60">
+                    <p className="mb-4 text-sm leading-relaxed text-muted">
                       {tool.description}
                     </p>
-                    <span className="inline-flex items-center gap-1 text-sm font-medium text-violet-400 transition-colors group-hover:text-violet-300">
+                    <span className="inline-flex items-center gap-1 text-sm font-medium text-primary transition-colors group-hover:text-accent">
                       Open Tool
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>

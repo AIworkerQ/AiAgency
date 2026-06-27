@@ -27,8 +27,8 @@ export function InlineCTA({
       className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-violet-500/20 bg-gradient-to-r from-violet-600/15 to-blue-600/10 px-6 py-5 sm:flex-row sm:items-center"
     >
       <div>
-        <p className="text-base font-semibold text-white">{title}</p>
-        <p className="mt-1 text-sm text-white/50">{description}</p>
+        <p className="text-base font-semibold text-foreground">{title}</p>
+        <p className="mt-1 text-sm text-muted-subtle">{description}</p>
       </div>
       <Link href={buttonHref} className="shrink-0">
         <Button variant="gradient" size="sm">

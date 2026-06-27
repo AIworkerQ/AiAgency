@@ -42,21 +42,21 @@ export default function ServicesPage() {
               return (
                 <GlassCard key={service.title} delay={index * 0.08}>
                   <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/20 to-blue-500/20">
-                    <Icon className="h-6 w-6 text-violet-300" />
+                    <Icon className="h-6 w-6 text-accent" />
                   </div>
-                  <h3 className="mb-2 text-lg font-semibold text-white">
+                  <h3 className="mb-2 text-lg font-semibold text-foreground">
                     {service.title}
                   </h3>
-                  <p className="mb-4 text-sm leading-relaxed text-white/60">
+                  <p className="mb-4 text-sm leading-relaxed text-muted">
                     {service.description}
                   </p>
                   <ul className="space-y-2">
                     {service.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-center gap-2 text-sm text-white/70"
+                        className="flex items-center gap-2 text-sm text-muted-strong"
                       >
-                        <Check className="h-4 w-4 shrink-0 text-violet-400" />
+                        <Check className="h-4 w-4 shrink-0 text-primary" />
                         {feature}
                       </li>
                     ))}
@@ -68,7 +68,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="border-t border-white/5 py-24">
+      <section className="border-t border-border py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="Not Sure Where to Start?"

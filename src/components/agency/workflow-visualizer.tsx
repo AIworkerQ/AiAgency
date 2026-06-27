@@ -36,7 +36,7 @@ export function WorkflowVisualizer() {
     <div className="grid gap-8 lg:grid-cols-3">
       <GlassCard hover={false} className="relative lg:col-span-2">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-white">
+          <h3 className="text-lg font-semibold text-foreground">
             Customer Support Workflow
           </h3>
           <div className="flex gap-2">
@@ -111,18 +111,18 @@ export function WorkflowVisualizer() {
                       : isComplete
                         ? "border-green-500/30 bg-green-500/10"
                         : isSelected
-                          ? "border-white/30 bg-white/10"
-                          : "border-white/10 bg-black/60"
+                          ? "border-border-strong bg-card-hover"
+                          : "border-border bg-surface-elevated"
                   )}
                 >
                   <div
                     className={cn(
                       "flex h-8 w-8 items-center justify-center rounded-lg",
                       isActive
-                        ? "bg-violet-500/30 text-violet-300"
+                        ? "bg-violet-500/30 text-accent"
                         : isComplete
                           ? "text-green-400"
-                          : "text-white/50"
+                          : "text-muted-subtle"
                     )}
                   >
                     {isComplete && !isActive ? (
@@ -134,7 +134,7 @@ export function WorkflowVisualizer() {
                   <span
                     className={cn(
                       "whitespace-nowrap text-[10px] font-medium sm:text-xs",
-                      isActive ? "text-white" : "text-white/60"
+                      isActive ? "text-foreground" : "text-muted"
                     )}
                   >
                     {node.label}
@@ -158,7 +158,7 @@ export function WorkflowVisualizer() {
                 "h-1.5 flex-1 rounded-full transition-colors",
                 i <= activeStep
                   ? "bg-gradient-to-r from-violet-500 to-blue-500"
-                  : "bg-white/10"
+                  : "bg-card-hover"
               )}
             />
           ))}
@@ -166,7 +166,7 @@ export function WorkflowVisualizer() {
       </GlassCard>
 
       <GlassCard hover={false}>
-        <h3 className="mb-4 text-lg font-semibold text-white">Step Details</h3>
+        <h3 className="mb-4 text-lg font-semibold text-foreground">Step Details</h3>
         <AnimatePresence mode="wait">
           {selectedNodeData ? (
             <motion.div
@@ -176,12 +176,12 @@ export function WorkflowVisualizer() {
               exit={{ opacity: 0, y: -10 }}
             >
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-violet-500/20">
-                <selectedNodeData.icon className="h-6 w-6 text-violet-300" />
+                <selectedNodeData.icon className="h-6 w-6 text-accent" />
               </div>
-              <h4 className="mb-2 text-base font-semibold text-white">
+              <h4 className="mb-2 text-base font-semibold text-foreground">
                 {selectedNodeData.label}
               </h4>
-              <p className="text-sm leading-relaxed text-white/60">
+              <p className="text-sm leading-relaxed text-muted">
                 {selectedNodeData.description}
               </p>
             </motion.div>
@@ -198,15 +198,15 @@ export function WorkflowVisualizer() {
                 return (
                   <>
                     <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-violet-500/20">
-                      <Icon className="h-6 w-6 text-violet-300" />
+                      <Icon className="h-6 w-6 text-accent" />
                     </div>
-                    <h4 className="mb-2 text-base font-semibold text-white">
+                    <h4 className="mb-2 text-base font-semibold text-foreground">
                       {current.label}
                     </h4>
-                    <p className="text-sm leading-relaxed text-white/60">
+                    <p className="text-sm leading-relaxed text-muted">
                       {current.description}
                     </p>
-                    <p className="mt-4 text-xs text-white/40">
+                    <p className="mt-4 text-xs text-muted-subtle">
                       Click any node to inspect it, or use the timeline below.
                     </p>
                   </>
@@ -216,8 +216,8 @@ export function WorkflowVisualizer() {
           )}
         </AnimatePresence>
 
-        <div className="mt-6 space-y-2 border-t border-white/10 pt-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-white/40">
+        <div className="mt-6 space-y-2 border-t border-border pt-6">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-subtle">
             All Steps
           </p>
           {workflowNodes.map((node) => {
@@ -231,14 +231,14 @@ export function WorkflowVisualizer() {
                 className={cn(
                   "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors",
                   isActive
-                    ? "bg-violet-500/10 text-white"
-                    : "text-white/50 hover:bg-white/5 hover:text-white/80"
+                    ? "bg-violet-500/10 text-foreground"
+                    : "text-muted-subtle hover:bg-card hover:text-muted-strong"
                 )}
               >
                 {isComplete ? (
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-green-400" />
                 ) : (
-                  <span className="h-4 w-4 shrink-0 rounded-full border border-white/20" />
+                  <span className="h-4 w-4 shrink-0 rounded-full border border-border-strong" />
                 )}
                 {node.label}
               </button>

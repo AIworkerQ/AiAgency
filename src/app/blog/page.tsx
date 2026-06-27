@@ -44,23 +44,23 @@ export default async function BlogPage() {
             {posts.map((post, index) => (
               <Link key={post.slug} href={`/blog/${post.slug}`}>
                 <GlassCard delay={index * 0.08} className="h-full">
-                  <span className="mb-3 inline-block rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-300">
+                  <span className="mb-3 inline-block rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-accent">
                     {post.category}
                   </span>
-                  <h3 className="mb-3 text-lg font-semibold text-white transition-colors group-hover:text-violet-300">
+                  <h3 className="mb-3 text-lg font-semibold text-foreground transition-colors group-hover:text-accent">
                     {post.title}
                   </h3>
-                  <p className="mb-4 text-sm leading-relaxed text-white/60">
+                  <p className="mb-4 text-sm leading-relaxed text-muted">
                     {post.excerpt}
                   </p>
-                  <div className="flex items-center justify-between text-xs text-white/40">
+                  <div className="flex items-center justify-between text-xs text-muted-subtle">
                     <span>{post.date}</span>
                     <span className="flex items-center gap-1">
                       <Clock className="h-3 w-3" />
                       {post.readTime}
                     </span>
                   </div>
-                  <div className="mt-4 flex items-center gap-1 text-sm font-medium text-violet-400">
+                  <div className="mt-4 flex items-center gap-1 text-sm font-medium text-primary">
                     Read article
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </div>

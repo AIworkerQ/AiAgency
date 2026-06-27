@@ -30,10 +30,10 @@ export default async function ContactSuccessPage({ searchParams }: SuccessPagePr
             <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20">
               <CheckCircle2 className="h-8 w-8 text-emerald-400" />
             </div>
-            <h1 className="text-3xl font-bold text-white sm:text-4xl">
+            <h1 className="text-3xl font-bold text-foreground sm:text-4xl">
               You&apos;re All Set!
             </h1>
-            <p className="mt-4 text-lg text-white/60">
+            <p className="mt-4 text-lg text-muted">
               Thanks{name !== "there" ? `, ${name.split(" ")[0]}` : ""}! Your consultation
               request is in our queue. A specialist will reach out within 24 hours.
             </p>

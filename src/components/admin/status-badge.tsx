@@ -4,7 +4,7 @@ import type { RequestStatus } from "@/lib/types";
 const statusStyles: Record<RequestStatus, string> = {
   new: "bg-blue-500/15 text-blue-400",
   contacted: "bg-amber-500/15 text-amber-400",
-  qualified: "bg-violet-500/15 text-violet-400",
+  qualified: "bg-violet-500/15 text-primary",
   closed: "bg-emerald-500/15 text-emerald-400",
 };
 

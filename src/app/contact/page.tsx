@@ -72,21 +72,21 @@ export default function ContactPage() {
                   <GlassCard key={info.title} delay={index * 0.08} hover={false}>
                     <div className="flex items-start gap-4">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/20">
-                        <Icon className="h-5 w-5 text-violet-300" />
+                        <Icon className="h-5 w-5 text-accent" />
                       </div>
                       <div>
-                        <p className="text-sm font-medium text-white/50">
+                        <p className="text-sm font-medium text-muted-subtle">
                           {info.title}
                         </p>
                         {info.href ? (
                           <a
                             href={info.href}
-                            className="text-white transition-colors hover:text-violet-300"
+                            className="text-foreground transition-colors hover:text-accent"
                           >
                             {info.value}
                           </a>
                         ) : (
-                          <p className="text-white">{info.value}</p>
+                          <p className="text-foreground">{info.value}</p>
                         )}
                       </div>
                     </div>

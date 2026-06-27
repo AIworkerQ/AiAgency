@@ -28,7 +28,7 @@ export function ROICalculator() {
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       <GlassCard hover={false}>
-        <h3 className="mb-6 text-lg font-semibold text-white">
+        <h3 className="mb-6 text-lg font-semibold text-foreground">
           Your Current Situation
         </h3>
         <div className="space-y-8">
@@ -79,7 +79,7 @@ export function ROICalculator() {
 
       <div className="space-y-6">
         <GlassCard hover={false}>
-          <h3 className="mb-6 text-lg font-semibold text-white">
+          <h3 className="mb-6 text-lg font-semibold text-foreground">
             Projected Savings
           </h3>
           <div className="grid grid-cols-2 gap-4">
@@ -105,39 +105,39 @@ export function ROICalculator() {
         </GlassCard>
 
         <GlassCard hover={false}>
-          <h3 className="mb-4 text-lg font-semibold text-white">ROI Analysis</h3>
+          <h3 className="mb-4 text-lg font-semibold text-foreground">ROI Analysis</h3>
           <div className="space-y-4">
-            <div className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-4">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-green-500/20">
                 <Clock className="h-5 w-5 text-green-400" />
               </div>
               <div>
-                <p className="text-sm text-white/50">Payback period</p>
-                <p className="text-xl font-bold text-white">
+                <p className="text-sm text-muted-subtle">Payback period</p>
+                <p className="text-xl font-bold text-foreground">
                   {results.paybackMonths > 0
                     ? `${results.paybackMonths} months`
                     : "—"}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-4">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-violet-500/20">
-                <TrendingUp className="h-5 w-5 text-violet-300" />
+                <TrendingUp className="h-5 w-5 text-accent" />
               </div>
               <div>
-                <p className="text-sm text-white/50">3-year ROI</p>
-                <p className="text-xl font-bold text-white">
+                <p className="text-sm text-muted-subtle">3-year ROI</p>
+                <p className="text-xl font-bold text-foreground">
                   {results.threeYearROI > 0 ? `${results.threeYearROI}%` : "—"}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-4">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-500/20">
                 <DollarSign className="h-5 w-5 text-blue-400" />
               </div>
               <div>
-                <p className="text-sm text-white/50">3-year net savings</p>
-                <p className="text-xl font-bold text-white">
+                <p className="text-sm text-muted-subtle">3-year net savings</p>
+                <p className="text-xl font-bold text-foreground">
                   {formatCurrency(
                     results.annualCostSaved * 3 - inputs.implementationCost
                   )}
@@ -148,7 +148,7 @@ export function ROICalculator() {
         </GlassCard>
 
         <div className="text-center">
-          <p className="mb-4 text-sm text-white/40">
+          <p className="mb-4 text-sm text-muted-subtle">
             Estimates based on industry averages. Actual results vary by implementation.
           </p>
           <Link href="/contact">

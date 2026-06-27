@@ -29,15 +29,15 @@ export default function Error({ error, reset }: ErrorPageProps) {
         <p className="text-sm font-medium uppercase tracking-wider text-red-400">
           Something went wrong
         </p>
-        <h1 className="mt-4 text-3xl font-bold text-white sm:text-4xl">
+        <h1 className="mt-4 text-3xl font-bold text-foreground sm:text-4xl">
           Unexpected error
         </h1>
-        <p className="mt-4 text-white/60">
+        <p className="mt-4 text-muted">
           We hit a snag loading this page. Please try again, or return to the
           homepage.
         </p>
         {error.digest && (
-          <p className="mt-2 font-mono text-xs text-white/30">
+          <p className="mt-2 font-mono text-xs text-muted-subtle">
             Error ID: {error.digest}
           </p>
         )}

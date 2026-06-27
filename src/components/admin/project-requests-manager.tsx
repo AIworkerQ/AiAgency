@@ -99,7 +99,7 @@ export function ProjectRequestsManager({ adminName }: { adminName?: string }) {
                           expanded === item._id ? null : (item._id as string)
                         )
                       }
-                      className="text-xs text-violet-400 hover:text-violet-300"
+                      className="text-xs text-primary hover:text-accent"
                     >
                       {expanded === item._id ? "Hide" : "View"}
                     </button>

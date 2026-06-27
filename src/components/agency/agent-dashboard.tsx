@@ -57,11 +57,11 @@ export function AgentDashboard() {
                 "rounded-xl border p-4 text-left transition-all",
                 selectedAgent === a.id
                   ? "border-violet-500/50 bg-violet-500/10"
-                  : "border-white/10 bg-white/[0.03] hover:border-white/20"
+                  : "border-border bg-card hover:border-border-strong"
               )}
             >
               <div className="mb-2 flex items-center justify-between">
-                <AgentIcon className="h-5 w-5 text-violet-300" />
+                <AgentIcon className="h-5 w-5 text-accent" />
                 <span className="relative flex h-2 w-2">
                   {s.pulse && (
                     <span
@@ -74,8 +74,8 @@ export function AgentDashboard() {
                   <span className={cn("relative inline-flex h-2 w-2 rounded-full", s.dot)} />
                 </span>
               </div>
-              <p className="text-sm font-semibold text-white">{a.name}</p>
-              <p className="text-xs text-white/50">{a.type}</p>
+              <p className="text-sm font-semibold text-foreground">{a.name}</p>
+              <p className="text-xs text-muted-subtle">{a.type}</p>
             </button>
           );
         })}
@@ -85,38 +85,38 @@ export function AgentDashboard() {
         <GlassCard hover={false} className="lg:col-span-2">
           <div className="mb-6 flex items-center gap-4">
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500/20 to-blue-500/20">
-              <Icon className="h-7 w-7 text-violet-300" />
+              <Icon className="h-7 w-7 text-accent" />
             </div>
             <div>
-              <h3 className="text-xl font-semibold text-white">{agent.name}</h3>
+              <h3 className="text-xl font-semibold text-foreground">{agent.name}</h3>
               <div className="flex items-center gap-2">
                 <span className={cn("h-2 w-2 rounded-full", status.dot)} />
-                <span className="text-sm text-white/50">{status.label}</span>
+                <span className="text-sm text-muted-subtle">{status.label}</span>
               </div>
             </div>
           </div>
 
           <div className="mb-6 grid grid-cols-3 gap-4">
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-center">
-              <p className="text-2xl font-bold text-white">
+            <div className="rounded-xl border border-border bg-card p-4 text-center">
+              <p className="text-2xl font-bold text-foreground">
                 {(liveStats[agent.id] ?? agent.tasksToday).toLocaleString()}
               </p>
-              <p className="text-xs text-white/50">Tasks today</p>
+              <p className="text-xs text-muted-subtle">Tasks today</p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-center">
-              <p className="text-2xl font-bold text-white">{agent.avgResponseTime}</p>
-              <p className="text-xs text-white/50">Avg response</p>
+            <div className="rounded-xl border border-border bg-card p-4 text-center">
+              <p className="text-2xl font-bold text-foreground">{agent.avgResponseTime}</p>
+              <p className="text-xs text-muted-subtle">Avg response</p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-center">
-              <p className="text-2xl font-bold text-white">{agent.accuracy}%</p>
-              <p className="text-xs text-white/50">Accuracy</p>
+            <div className="rounded-xl border border-border bg-card p-4 text-center">
+              <p className="text-2xl font-bold text-foreground">{agent.accuracy}%</p>
+              <p className="text-xs text-muted-subtle">Accuracy</p>
             </div>
           </div>
 
           <div>
             <div className="mb-3 flex items-center gap-2">
-              <Activity className="h-4 w-4 text-violet-400" />
-              <h4 className="text-sm font-semibold text-white">Recent Activity</h4>
+              <Activity className="h-4 w-4 text-primary" />
+              <h4 className="text-sm font-semibold text-foreground">Recent Activity</h4>
             </div>
             <div className="space-y-2">
               {agent.recentActivity.map((activity, i) => (
@@ -125,10 +125,10 @@ export function AgentDashboard() {
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex items-start gap-3 rounded-lg border border-white/5 bg-white/[0.02] px-4 py-3"
+                  className="flex items-start gap-3 rounded-lg border border-border bg-card px-4 py-3"
                 >
-                  <Zap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-violet-400" />
-                  <p className="text-sm text-white/70">{activity}</p>
+                  <Zap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                  <p className="text-sm text-muted-strong">{activity}</p>
                 </motion.div>
               ))}
             </div>
@@ -136,33 +136,33 @@ export function AgentDashboard() {
         </GlassCard>
 
         <GlassCard hover={false}>
-          <h4 className="mb-4 text-sm font-semibold text-white">All Agents Overview</h4>
+          <h4 className="mb-4 text-sm font-semibold text-foreground">All Agents Overview</h4>
           <div className="space-y-4">
             {agentExamples.map((a) => {
               const s = statusStyles[a.status];
               return (
                 <div
                   key={a.id}
-                  className="flex items-center justify-between rounded-lg border border-white/5 px-4 py-3"
+                  className="flex items-center justify-between rounded-lg border border-border px-4 py-3"
                 >
                   <div>
-                    <p className="text-sm font-medium text-white">{a.name}</p>
-                    <p className="text-xs text-white/40">{a.type}</p>
+                    <p className="text-sm font-medium text-foreground">{a.name}</p>
+                    <p className="text-xs text-muted-subtle">{a.type}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-semibold text-white">
+                    <p className="text-sm font-semibold text-foreground">
                       {(liveStats[a.id] ?? a.tasksToday).toLocaleString()}
                     </p>
                     <div className="flex items-center justify-end gap-1">
                       <span className={cn("h-1.5 w-1.5 rounded-full", s.dot)} />
-                      <span className="text-xs text-white/40">{s.label}</span>
+                      <span className="text-xs text-muted-subtle">{s.label}</span>
                     </div>
                   </div>
                 </div>
               );
             })}
           </div>
-          <p className="mt-6 text-center text-xs text-white/30">
+          <p className="mt-6 text-center text-xs text-muted-subtle">
             Live demo · Simulated agent activity
           </p>
         </GlassCard>

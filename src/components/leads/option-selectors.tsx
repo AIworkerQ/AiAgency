@@ -21,9 +21,9 @@ function OptionCardSelector({
 }: OptionCardSelectorProps) {
   return (
     <div>
-      <p className="mb-3 text-sm font-medium text-white/80">
+      <p className="mb-3 text-sm font-medium text-muted-strong">
         {label}
-        {required && <span className="text-violet-400"> *</span>}
+        {required && <span className="text-primary"> *</span>}
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         {options.map((option) => {
@@ -37,7 +37,7 @@ function OptionCardSelector({
                 "relative rounded-xl border p-4 text-left transition-all",
                 selected
                   ? "border-violet-500/60 bg-violet-500/10 ring-2 ring-violet-500/30"
-                  : "border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/[0.07]"
+                  : "border-border bg-card hover:border-border-strong hover:bg-card-hover"
               )}
             >
               {selected && (
@@ -45,8 +45,8 @@ function OptionCardSelector({
                   <Check className="h-3 w-3 text-white" />
                 </span>
               )}
-              <p className="pr-6 text-sm font-semibold text-white">{option.label}</p>
-              <p className="mt-1 text-xs text-white/50">{option.description}</p>
+              <p className="pr-6 text-sm font-semibold text-foreground">{option.label}</p>
+              <p className="mt-1 text-xs text-muted-subtle">{option.description}</p>
             </button>
           );
         })}

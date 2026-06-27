@@ -73,10 +73,10 @@ export function ReadinessAssessment() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
           >
-            <span className="mb-2 inline-block text-xs font-medium uppercase tracking-wider text-violet-400">
+            <span className="mb-2 inline-block text-xs font-medium uppercase tracking-wider text-primary">
               {currentQuestion.category}
             </span>
-            <h3 className="mb-6 text-xl font-semibold text-white">
+            <h3 className="mb-6 text-xl font-semibold text-foreground">
               {currentQuestion.question}
             </h3>
             <div className="space-y-3">
@@ -91,10 +91,10 @@ export function ReadinessAssessment() {
                       "w-full rounded-xl border p-4 text-left transition-all",
                       selected
                         ? "border-violet-500/60 bg-violet-500/10 ring-2 ring-violet-500/30"
-                        : "border-white/10 bg-white/5 hover:border-white/20"
+                        : "border-border bg-card hover:border-border-strong"
                     )}
                   >
-                    <p className="font-medium text-white">{option.label}</p>
+                    <p className="font-medium text-foreground">{option.label}</p>
                   </button>
                 );
               })}
@@ -139,9 +139,9 @@ export function ReadinessAssessment() {
                   </defs>
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <Gauge className="mb-1 h-5 w-5 text-violet-400" />
-                  <span className="text-3xl font-bold text-white">{result.score}</span>
-                  <span className="text-xs text-white/50">/ 100</span>
+                  <Gauge className="mb-1 h-5 w-5 text-primary" />
+                  <span className="text-3xl font-bold text-foreground">{result.score}</span>
+                  <span className="text-xs text-muted-subtle">/ 100</span>
                 </div>
               </div>
 
@@ -153,19 +153,19 @@ export function ReadinessAssessment() {
               >
                 {result.title}
               </span>
-              <p className="mb-6 text-sm leading-relaxed text-white/60">
+              <p className="mb-6 text-sm leading-relaxed text-muted">
                 {result.description}
               </p>
 
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5 text-left">
-                <h4 className="mb-3 text-sm font-semibold text-white">
+              <div className="rounded-xl border border-border bg-card p-5 text-left">
+                <h4 className="mb-3 text-sm font-semibold text-foreground">
                   Recommended Next Steps
                 </h4>
                 <ul className="space-y-2">
                   {result.recommendations.map((rec) => (
                     <li
                       key={rec}
-                      className="flex items-start gap-2 text-sm text-white/70"
+                      className="flex items-start gap-2 text-sm text-muted-strong"
                     >
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400" />
                       {rec}

@@ -47,7 +47,7 @@ export function QuickContactForm() {
     return (
       <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-6 text-center">
         <p className="font-medium text-emerald-300">Message sent!</p>
-        <p className="mt-1 text-sm text-white/60">
+        <p className="mt-1 text-sm text-muted">
           We&apos;ll get back to you within 24 hours.
         </p>
         <Button
@@ -65,8 +65,8 @@ export function QuickContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <h3 className="text-lg font-semibold text-white">Quick Question?</h3>
-        <p className="mt-1 text-sm text-white/50">
+        <h3 className="text-lg font-semibold text-foreground">Quick Question?</h3>
+        <p className="mt-1 text-sm text-muted-subtle">
           Send a short message — no project details required.
         </p>
       </div>

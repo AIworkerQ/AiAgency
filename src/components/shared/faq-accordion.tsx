@@ -29,18 +29,18 @@ export function FAQAccordion({ items, className }: FAQAccordionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.3, delay: index * 0.05 }}
-            className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl"
+            className="overflow-hidden rounded-2xl border border-border bg-card backdrop-blur-xl"
           >
             <button
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : index)}
-              className="flex w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-white/[0.03]"
+              className="flex w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-card"
               aria-expanded={isOpen}
             >
-              <span className="font-medium text-white">{item.question}</span>
+              <span className="font-medium text-foreground">{item.question}</span>
               <ChevronDown
                 className={cn(
-                  "h-5 w-5 shrink-0 text-violet-400 transition-transform duration-300",
+                  "h-5 w-5 shrink-0 text-primary transition-transform duration-300",
                   isOpen && "rotate-180"
                 )}
               />
@@ -53,7 +53,7 @@ export function FAQAccordion({ items, className }: FAQAccordionProps) {
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <p className="border-t border-white/5 px-5 pt-4 pb-5 text-sm leading-relaxed text-white/60">
+                  <p className="border-t border-border px-5 pt-4 pb-5 text-sm leading-relaxed text-muted">
                     {item.answer}
                   </p>
                 </motion.div>

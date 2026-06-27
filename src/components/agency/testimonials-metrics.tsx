@@ -45,9 +45,9 @@ export function TestimonialsMetrics({
         <div className="mb-16 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {successMetrics.map((metric, index) => (
             <GlassCard key={metric.label} delay={index * 0.05} className="text-center">
-              <p className="text-2xl font-bold text-white sm:text-3xl">{metric.value}</p>
-              <p className="mt-1 text-xs font-semibold text-violet-300">{metric.label}</p>
-              <p className="mt-1 hidden text-xs text-white/40 sm:block">
+              <p className="text-2xl font-bold text-foreground sm:text-3xl">{metric.value}</p>
+              <p className="mt-1 text-xs font-semibold text-accent">{metric.label}</p>
+              <p className="mt-1 hidden text-xs text-muted-subtle sm:block">
                 {metric.description}
               </p>
             </GlassCard>
@@ -66,7 +66,7 @@ export function TestimonialsMetrics({
               transition={{ duration: 0.3 }}
               className="px-8 py-4 text-center sm:px-12"
             >
-              <blockquote className="mb-6 text-lg leading-relaxed text-white/80 italic sm:text-xl">
+              <blockquote className="mb-6 text-lg leading-relaxed text-muted-strong italic sm:text-xl">
                 &ldquo;{current.quote}&rdquo;
               </blockquote>
               <div className="flex items-center justify-center gap-4">
@@ -77,8 +77,8 @@ export function TestimonialsMetrics({
                     .join("")}
                 </div>
                 <div className="text-left">
-                  <p className="font-semibold text-white">{current.author}</p>
-                  <p className="text-sm text-white/50">
+                  <p className="font-semibold text-foreground">{current.author}</p>
+                  <p className="text-sm text-muted-subtle">
                     {current.role}
                     {current.role && current.company ? ", " : ""}
                     {current.company}
@@ -86,10 +86,10 @@ export function TestimonialsMetrics({
                 </div>
                 {current.metric && (
                   <div className="ml-auto hidden rounded-xl border border-violet-500/20 bg-violet-500/10 px-4 py-2 text-center sm:block">
-                    <p className="text-xl font-bold text-violet-300">
+                    <p className="text-xl font-bold text-accent">
                       {current.metric}
                     </p>
-                    <p className="text-xs text-white/50">{current.metricLabel}</p>
+                    <p className="text-xs text-muted-subtle">{current.metricLabel}</p>
                   </div>
                 )}
               </div>
@@ -100,7 +100,7 @@ export function TestimonialsMetrics({
             <button
               type="button"
               onClick={goPrev}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/60 transition-colors hover:border-white/20 hover:text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-border-strong hover:text-foreground"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -114,7 +114,7 @@ export function TestimonialsMetrics({
                   className={`h-2 rounded-full transition-all ${
                     i === activeIndex
                       ? "w-6 bg-violet-500"
-                      : "w-2 bg-white/20 hover:bg-white/40"
+                      : "w-2 bg-card-hover hover:bg-card-hover"
                   }`}
                   aria-label={`Go to testimonial ${i + 1}`}
                 />
@@ -123,7 +123,7 @@ export function TestimonialsMetrics({
             <button
               type="button"
               onClick={goNext}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/60 transition-colors hover:border-white/20 hover:text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-border-strong hover:text-foreground"
               aria-label="Next testimonial"
             >
               <ChevronRight className="h-4 w-4" />
