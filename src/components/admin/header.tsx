@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Menu, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -46,9 +47,12 @@ export function AdminHeader({
 
         <div className="flex items-center gap-2">
           {adminName && (
-            <span className="hidden text-sm text-muted sm:inline">
+            <Link
+              href="/admin/settings"
+              className="hidden rounded-lg px-3 py-1.5 text-sm text-muted transition-colors hover:bg-foreground/5 hover:text-foreground sm:inline"
+            >
               {adminName}
-            </span>
+            </Link>
           )}
           <ThemeToggle />
           <Button variant="ghost" size="icon-sm" onClick={handleLogout}>

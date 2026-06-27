@@ -7,6 +7,10 @@ import {
   setSessionCookie,
 } from "@/lib/auth";
 import { jsonError, jsonOk } from "@/lib/api-utils";
+import {
+  isMongoConnectionError,
+  mongoConnectionMessage,
+} from "@/lib/mongo-errors";
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -38,6 +42,9 @@ export async function POST(request: NextRequest) {
     return jsonOk({ admin: { email: session.email, name: session.name } });
   } catch (error) {
     console.error("Login error:", error);
+    if (isMongoConnectionError(error)) {
+      return jsonError(mongoConnectionMessage(), 503);
+    }
     return jsonError("Internal server error", 500);
   }
 }

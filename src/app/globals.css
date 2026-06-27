@@ -219,3 +219,18 @@ body {
   white-space: nowrap;
   border-width: 0;
 }
+
+/* Admin dashboard theme refinements */
+.admin-theme {
+  --admin-sidebar-width: 16rem;
+}
+
+.admin-theme ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.admin-theme ::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}

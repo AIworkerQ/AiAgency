@@ -4,24 +4,23 @@ import { useCallback, useEffect, useState } from "react";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { DataTable, formatDate } from "@/components/admin/data-table";
 import { AdminInput } from "@/components/admin/form-fields";
+import { StatusSelect } from "@/components/admin/status-select";
+import {
+  TablePagination,
+  TableToolbar,
+  useAdminTable,
+} from "@/components/admin/table-toolbar";
 import { Button } from "@/components/ui/button";
 import { adminFetch } from "@/lib/admin-fetch";
+import { toast } from "@/lib/toast";
 import { Trash2 } from "lucide-react";
 import type { Lead, RequestStatus } from "@/lib/types";
-
-const statusOptions = [
-  { value: "new", label: "New" },
-  { value: "contacted", label: "Contacted" },
-  { value: "qualified", label: "Qualified" },
-  { value: "closed", label: "Closed" },
-];
 
 type LeadRecord = Lead & { _id: string };
 
 export function LeadsManager({ adminName }: { adminName?: string }) {
   const [leads, setLeads] = useState<LeadRecord[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [expanded, setExpanded] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({
@@ -31,13 +30,20 @@ export function LeadsManager({ adminName }: { adminName?: string }) {
     source: "manual",
   });
 
+  const table = useAdminTable({
+    data: leads as unknown as Record<string, unknown>[],
+    searchKeys: ["name", "email", "company", "source", "projectType"],
+    statusKey: "status",
+  });
+
   const fetchLeads = useCallback(async () => {
     try {
-      setError("");
       const data = await adminFetch<LeadRecord[]>("/api/admin/leads");
       setLeads(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load leads");
+      toast.error(
+        err instanceof Error ? err.message : "Failed to load leads"
+      );
     } finally {
       setLoading(false);
     }
@@ -48,42 +54,51 @@ export function LeadsManager({ adminName }: { adminName?: string }) {
   }, [fetchLeads]);
 
   async function updateStatus(id: string, status: RequestStatus) {
-    await adminFetch("/api/admin/leads", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, status }),
-    });
-    fetchLeads();
+    try {
+      await adminFetch("/api/admin/leads", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, status }),
+      });
+      toast.success("Status updated");
+      fetchLeads();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Update failed");
+    }
   }
 
   async function deleteLead(id: string) {
     if (!confirm("Delete this lead?")) return;
-    await adminFetch(`/api/admin/leads?id=${id}`, { method: "DELETE" });
-    fetchLeads();
+    try {
+      await adminFetch(`/api/admin/leads?id=${id}`, { method: "DELETE" });
+      toast.success("Lead deleted");
+      fetchLeads();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Delete failed");
+    }
   }
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
-    await adminFetch("/api/admin/leads", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-    setForm({ name: "", email: "", company: "", source: "manual" });
-    setShowForm(false);
-    fetchLeads();
+    try {
+      await adminFetch("/api/admin/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      setForm({ name: "", email: "", company: "", source: "manual" });
+      setShowForm(false);
+      toast.success("Lead created");
+      fetchLeads();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Create failed");
+    }
   }
 
   const expandedLead = leads.find((l) => l._id === expanded);
 
   return (
     <AdminShell title="Leads" description="Manage incoming leads" adminName={adminName}>
-      {error && (
-        <div className="mb-4 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-400">
-          {error}
-        </div>
-      )}
-
       <div className="mb-6 flex justify-end">
         <Button variant="gradient" onClick={() => setShowForm(!showForm)}>
           {showForm ? "Cancel" : "Add Lead"}
@@ -130,9 +145,20 @@ export function LeadsManager({ adminName }: { adminName?: string }) {
         <div className="h-48 animate-pulse rounded-2xl border border-border bg-card" />
       ) : (
         <div className="space-y-4">
+          <TableToolbar
+            search={table.search}
+            onSearchChange={table.setSearch}
+            searchPlaceholder="Search leads..."
+            statusFilter={table.statusFilter}
+            onStatusFilterChange={table.setStatusFilter}
+            showStatusFilter
+            totalCount={table.totalCount}
+          />
+
           <DataTable
-            data={leads as unknown as Record<string, unknown>[]}
+            data={table.paginated}
             keyField="_id"
+            emptyMessage="No leads found."
             columns={[
               { key: "name", header: "Name" },
               { key: "email", header: "Email" },
@@ -156,19 +182,12 @@ export function LeadsManager({ adminName }: { adminName?: string }) {
                 key: "status",
                 header: "Status",
                 render: (item) => (
-                  <select
-                    value={item.status as string}
-                    onChange={(e) =>
-                      updateStatus(item._id as string, e.target.value as RequestStatus)
+                  <StatusSelect
+                    value={item.status as RequestStatus}
+                    onChange={(status) =>
+                      updateStatus(item._id as string, status)
                     }
-                    className="rounded-lg border border-border bg-transparent px-2 py-1 text-xs"
-                  >
-                    {statusOptions.map((o) => (
-                      <option key={o.value} value={o.value}>
-                        {o.label}
-                      </option>
-                    ))}
-                  </select>
+                  />
                 ),
               },
               {
@@ -183,7 +202,9 @@ export function LeadsManager({ adminName }: { adminName?: string }) {
                   <div className="flex gap-2">
                     <button
                       onClick={() =>
-                        setExpanded(expanded === item._id ? null : (item._id as string))
+                        setExpanded(
+                          expanded === item._id ? null : (item._id as string)
+                        )
                       }
                       className="text-xs text-primary hover:text-accent"
                     >
@@ -199,6 +220,12 @@ export function LeadsManager({ adminName }: { adminName?: string }) {
                 ),
               },
             ]}
+          />
+
+          <TablePagination
+            page={table.page}
+            totalPages={table.totalPages}
+            onPageChange={table.setPage}
           />
 
           {expandedLead && (

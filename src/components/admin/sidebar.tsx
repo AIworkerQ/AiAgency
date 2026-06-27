@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   Mail,
   MessageSquare,
+  Settings,
   Star,
   Users,
   X,
@@ -26,6 +27,7 @@ const navItems = [
   { href: "/admin/blog", label: "Blog", icon: BookOpen },
   { href: "/admin/case-studies", label: "Case Studies", icon: FileText },
   { href: "/admin/testimonials", label: "Testimonials", icon: Star },
+  { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 interface AdminSidebarProps {

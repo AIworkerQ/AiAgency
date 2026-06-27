@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { jwtVerify } from "jose";
-import { COOKIE_NAME } from "@/lib/auth";
+import { COOKIE_NAME } from "@/lib/auth-constants";
 import { getJwtSecretSafe } from "@/lib/jwt";
 
 async function isAuthenticated(request: NextRequest): Promise<boolean> {

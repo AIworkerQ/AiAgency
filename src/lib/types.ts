@@ -127,7 +127,34 @@ export interface AnalyticsSummary {
   newLeads: number;
   newContacts: number;
   newProjects: number;
+  publishedBlogPosts: number;
+  publishedCaseStudies: number;
+  publishedTestimonials: number;
+  statusBreakdown: {
+    leads: Record<RequestStatus, number>;
+    contactRequests: Record<RequestStatus, number>;
+    projectRequests: Record<RequestStatus, number>;
+  };
+  weeklySubmissions: { date: string; label: string; count: number }[];
+  recentActivity: ActivityItem[];
 }
+
+export interface ActivityItem {
+  id: string;
+  type: "lead" | "contact" | "project" | "blog" | "case-study" | "testimonial" | "file";
+  title: string;
+  subtitle?: string;
+  status?: RequestStatus | string;
+  href: string;
+  createdAt: string;
+}
+
+export const REQUEST_STATUS_OPTIONS: { value: RequestStatus; label: string }[] = [
+  { value: "new", label: "New" },
+  { value: "contacted", label: "Contacted" },
+  { value: "qualified", label: "Qualified" },
+  { value: "closed", label: "Closed" },
+];
 
 export interface SessionPayload {
   adminId: string;

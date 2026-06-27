@@ -4,10 +4,10 @@ import { cookies } from "next/headers";
 import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/mongodb";
 import { getJwtSecret } from "@/lib/jwt";
+import { COOKIE_NAME, SESSION_DURATION } from "@/lib/auth-constants";
 import type { Admin, SessionPayload } from "@/lib/types";
 
-const COOKIE_NAME = "admin-session";
-const SESSION_DURATION = 60 * 60 * 8; // 8 hours
+export { COOKIE_NAME } from "@/lib/auth-constants";
 
 export async function hashPassword(password: string): Promise<string> {
   return bcrypt.hash(password, 12);
@@ -112,5 +112,3 @@ export async function ensureDefaultAdmin(): Promise<void> {
     createdAt: new Date(),
   });
 }
-
-export { COOKIE_NAME };
